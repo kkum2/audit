@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ scan.name }}</h2>
+<div class="card">
+  <span class="badge badge-{{ scan.status }}" id="status-badge">{{ scan.status }}</span>
+  <div id="result-box"></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+function centerAndSpread(flatPositions) {
+  let cx = 0, cy = 0, cz = 0;
+  const n = flatPositions.length / 3;
+  for (let i = 0; i < flatPositions.length; i += 3) { cx += flatPositions[i]; cy += flatPositions[i+1]; cz += flatPositions[i+2]; }
+  cx /= n; cy /= n; cz /= n;
+  let maxDist = 0;
+  for (let i = 0; i < flatPositions.length; i += 3) {
+    const d = Math.hypot(flatPositions[i]-cx, flatPositions[i+1]-cy, flatPositions[i+2]-cz);
+    if (d > maxDist) maxDist = d;
+  }
+  return { cx, cy, cz, maxDist };
+}
+
+function setupScene(container, cx, cy, cz, maxDist, bg) {
+  const width = container.clientWidth || 440, height = 420;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(bg);
+  const camDist = Math.max(1, maxDist * 1.8);
+  const camera = new THREE.PerspectiveCamera(50, width / height, 0.01, camDist * 20);
+  camera.position.set(cx + camDist * 0.5, cy + camDist * 0.3, cz + camDist * 0.5);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(width, height);
+  container.innerHTML = "";
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(cx, cy, cz);
+  controls.enableDamping = true;
+
+  function animate() {
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+  return scene;
+}
+
+function renderPointCloud(container, points) {
+  const positions = new Float32Array(points.length * 3);
+  points.forEach((p, i) => { positions[i*3]=p[0]; positions[i*3+1]=p[1]; positions[i*3+2]=p[2]; });
+  const { cx, cy, cz, maxDist } = centerAndSpread(positions);
+  const scene = setupScene(container, cx, cy, cz, maxDist, "#0f172a");
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.PointsMaterial({ color: 0x4ade80, size: 0.02 });
+  scene.add(new THREE.Points(geom, mat));
+}
+
+function renderMesh(container, vertices, faces) {
+  const positions = new Float32Array(vertices.length * 3);
+  vertices.forEach((v, i) => { positions[i*3]=v[0]; positions[i*3+1]=v[1]; positions[i*3+2]=v[2]; });
+  const { cx, cy, cz, maxDist } = centerAndSpread(positions);
+  const scene = setupScene(container, cx, cy, cz, maxDist, "#eef2f7");
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  sun.position.set(cx + maxDist, cy + maxDist * 2, cz + maxDist);
+  scene.add(sun);
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geom.setIndex(faces.flat());
+  geom.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, flatShading: false });
+  scene.add(new THREE.Mesh(geom, mat));
+}
+
+async function poll() {
+  const res = await fetch("{{ url_for('scan_status_json', scan_id=scan.id) }}");
+  const data = await res.json();
+  const badge = document.getElementById("status-badge");
+  badge.textContent = data.status;
+  badge.className = "badge badge-" + data.status;
+
+  if (data.status === "done") {
+    const box = document.getElementById("result-box");
+    const meshNote = data.has_mesh
+      ? (data.mesh_method === "poisson"
+          ? `<p class="muted">면(메시)으로 재구성됨 — Poisson 방식이라 관측 안 된 부분도 매끈하게 "채워서" 메울 수 있습니다. 실제로 거기 벽이 있다는 보장은 아닙니다.</p>`
+          : `<p class="muted">면(메시)으로 재구성됨 — Ball Pivoting 방식이라, 실제로 점이 있는 곳만 면을 만들고 데이터 없는 곳은 구멍으로 남습니다(지어내지 않음).</p>`)
+      : `<p class="muted">면(메시) 재구성이 이 환경에서 실행되지 않아 점군만 표시합니다.</p>`;
+    box.innerHTML = `
+      <div class="stat-row" style="margin:1rem 0 1.5rem">
+        <div class="stat"><div class="num">${data.point_count}</div><div class="label">재구성된 점 개수</div></div>
+        <div class="stat"><div class="num">${data.camera_count}</div><div class="label">사용된 프레임(카메라 위치)</div></div>
+      </div>
+      <p class="muted">드래그로 회전, 스크롤로 확대/축소. 번들 조정이 없는 간이 구현이라
+      영상이 길면 끝부분이 틀어져(표류) 보일 수 있습니다.</p>
+      ${meshNote}
+      ${data.has_mesh ? '<div style="margin-bottom:.6rem"><button id="toggle-view">점군 보기로 전환</button></div>' : ''}
+      <div id="view-3d" style="width:100%;height:420px;border-radius:10px;overflow:hidden"></div>
+    `;
+    const container = document.getElementById("view-3d");
+    let showingMesh = data.has_mesh;
+    const draw = () => showingMesh && data.has_mesh
+      ? renderMesh(container, data.mesh_vertices, data.mesh_faces)
+      : renderPointCloud(container, data.points);
+    draw();
+    if (data.has_mesh) {
+      document.getElementById("toggle-view").onclick = (e) => {
+        showingMesh = !showingMesh;
+        e.target.textContent = showingMesh ? "점군 보기로 전환" : "면(메시) 보기로 전환";
+        draw();
+      };
+    }
+    return;
+  }
+  if (data.status === "failed") {
+    document.getElementById("result-box").innerHTML = "<p class='error'>" + data.error + "</p>";
+    return;
+  }
+  setTimeout(poll, 1500);
+}
+poll();
+</script>
+{% endblock %}
