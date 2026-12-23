@@ -1,4 +1,4 @@
-// Flask 백엔드 연결. 페이지를 Flask(/static/spacepilot/...)로 열면 서버에 저장·
+// Flask 백엔드 연결. 페이지를 Flask(/static/audit/...)로 열면 서버에 저장·
 // 시뮬레이션·스캔을 보내고, 파일로 직접 열었거나 서버가 꺼져 있으면 online=false로
 // 두고 화면은 기존 데모 데이터만으로 동작한다.
 

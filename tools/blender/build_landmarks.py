@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector, Euler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'static/spacepilot/models'
+OUT = ROOT / 'static/audit/models'
 BLEND = Path(__file__).resolve().parent / 'blend'
 W, D, H = 2.0, 1.5, 2.8
 

@@ -1,6 +1,6 @@
-# SpacePilot UI 프로토타입
+# 어딧 UI 프로토타입
 
-`static/spacepilot/` — 판매자·구매자 두 모드를 실제로 조작해 볼 수 있는 프런트엔드 프로토타입.
+`static/audit/` — 판매자·구매자 두 모드를 실제로 조작해 볼 수 있는 프런트엔드 프로토타입.
 기존 기술 구성(Flask가 서빙하는 정적 파일 + 순수 ES 모듈 + Three.js 0.160 importmap)을 그대로 따른다.
 빌드 단계가 없고, `app.py`는 건드리지 않았다.
 
@@ -8,7 +8,7 @@
 
 ```bash
 source .venv/bin/activate && python3 app.py
-# 브라우저: http://127.0.0.1:5050/static/spacepilot/index.html
+# 브라우저: http://127.0.0.1:5050/static/audit/index.html
 ```
 
 상단 오른쪽 `판매자 / 구매자`로 모드를 바꾼다. 화면의 모든 수치·팝업 정보는 **데모 데이터**다.
@@ -76,7 +76,7 @@ source .venv/bin/activate && python3 app.py
 
 ## 블렌더 건물 모델
 
-`static/spacepilot/models/*.glb`는 `tools/blender/build_landmarks.py`로 만든다(편집용 원본은 `tools/blender/blend/`).
+`static/audit/models/*.glb`는 `tools/blender/build_landmarks.py`로 만든다(편집용 원본은 `tools/blender/blend/`).
 
 ```bash
 blender -b -P tools/blender/build_landmarks.py

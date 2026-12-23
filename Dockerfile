@@ -23,14 +23,14 @@ COPY . .
 # 올린 평면도 이미지(static/uploads)도 영구 디스크에 — 컨테이너를 다시 띄우면 지워지지 않게
 RUN rm -rf static/uploads && ln -s /data/uploads static/uploads
 
-# RODO_DATA_DIR: SQLite DB·올린 영상·추적 결과. 호스팅에서 이 경로에 볼륨(영구 디스크)을 붙인다.
+# AUDIT_DATA_DIR: SQLite DB·올린 영상·추적 결과. 호스팅에서 이 경로에 볼륨(영구 디스크)을 붙인다.
 ENV PORT=5050 \
-    RODO_DATA_DIR=/data \
-    RODO_TRACK_PYTHON=/usr/local/bin/python \
-    RODO_YOLO_MODEL=/app/models/yolov8n.pt \
+    AUDIT_DATA_DIR=/data \
+    AUDIT_TRACK_PYTHON=/usr/local/bin/python \
+    AUDIT_YOLO_MODEL=/app/models/yolov8n.pt \
     YOLO_CONFIG_DIR=/tmp/ultralytics
 EXPOSE 5050
 
 # 워커는 하나: 시뮬레이션·추적이 백그라운드 스레드로 돌고, 추적 차례(동시 1개)와 SQLite 쓰기가
 # 프로세스 하나 안에서만 지켜진다. 요청은 스레드 8개로 받는다.
-CMD ["sh", "-c", "mkdir -p \"$RODO_DATA_DIR/uploads\" && exec gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:${PORT}"]
+CMD ["sh", "-c", "mkdir -p \"$AUDIT_DATA_DIR/uploads\" && exec gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:${PORT}"]

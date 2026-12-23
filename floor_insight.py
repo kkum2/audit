@@ -11,7 +11,7 @@
 를 재고, 매대 자리를 네 가지로 나눠 어떤 상품을 둘지 추천한다. 규칙 기반이고
 매출 데이터는 쓰지 않는다 — 화면에도 그렇게 밝힌다.
 
-좌표 규칙은 SpacePilot 편집기(static/spacepilot/js/geometry.js)와 같다: 단위 m,
+좌표 규칙은 어딧 편집기(static/audit/js/geometry.js)와 같다: 단위 m,
 원점은 공간 좌상단, x 오른쪽, y 아래, 요소 x/y는 중심, rot는 시계방향 각도(도).
 """
 

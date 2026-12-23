@@ -22,11 +22,11 @@ final class WebModel: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
         // 주소는 Info.plist의 SPServerURL에서 읽는다. 실행 인자 `-SPServerURL <주소>`로 바꿔 볼 수 있다.
         let text = UserDefaults.standard.string(forKey: "SPServerURL")
             ?? (Bundle.main.object(forInfoDictionaryKey: "SPServerURL") as? String)
-            ?? "http://localhost:5080/static/spacepilot/index.html?app=1#/buyer"
+            ?? "http://localhost:5080/static/audit/index.html?app=1#/buyer"
         home = URL(string: text) ?? URL(string: "http://localhost:5080/")!
 
         let config = WKWebViewConfiguration()
-        config.applicationNameForUserAgent = "SpacePilotApp/1.0" // 웹 앱이 이 이름을 보고 앱 화면(설치 버튼 숨김, 노치 여백)으로 바꾼다
+        config.applicationNameForUserAgent = "AuditApp/1.0" // 웹 앱이 이 이름을 보고 앱 화면(설치 버튼 숨김, 노치 여백)으로 바꾼다
         #if os(iOS)
         config.allowsInlineMediaPlayback = true              // 투어·회전 영상을 전체 화면으로 띄우지 않고 그 자리에서 넘긴다
         config.mediaTypesRequiringUserActionForPlayback = []

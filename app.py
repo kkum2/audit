@@ -33,7 +33,7 @@ def create_app(database_uri=None, instance_path=None):
     app.config["SQLALCHEMY_DATABASE_URI"]를 :memory:로 바꿔치기했는데,
     Flask-SQLAlchemy가 엔진을 앱당 한 번만 만들고 캐싱하기 때문에 설정을
     나중에 바꿔도 이미 만들어진 "진짜 파일 DB" 엔진을 계속 썼다. 그 상태로
-    테스트의 db.drop_all()이 실행되면서 로컬 개발 DB(instance/rodo.db)의
+    테스트의 db.drop_all()이 실행되면서 로컬 개발 DB(instance/audit.db)의
     테이블이 통째로 날아갔다 — 실제로 이 세션에서 한 번 일어난 사고다.
     팩토리 패턴은 호출할 때마다 완전히 새 엔진을 만들어서 이 문제 자체가
     생길 수 없게 한다.
@@ -52,13 +52,13 @@ def create_app(database_uri=None, instance_path=None):
 
     # DATABASE_URL: 대부분의 PaaS(Railway/Render/Fly)가 Postgres를 붙이면 이
     # env var로 접속 문자열을 주입한다. 없으면 로컬 SQLite로 떨어진다.
-    db_url = database_uri or os.environ.get("DATABASE_URL", "sqlite:///rodo.db")
+    db_url = database_uri or os.environ.get("DATABASE_URL", "sqlite:///audit.db")
     if db_url.startswith("postgres://"):
         db_url = db_url.replace("postgres://", "postgresql://", 1)
     app.config["SQLALCHEMY_DATABASE_URI"] = db_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     # 공개 서버에서 누구나 영상을 올릴 수 있으니 크기를 막는다. 화면(scan.js)은 500MB까지 받는다 — 폼 여유분을 더한다.
-    max_mb = int(os.environ.get("RODO_MAX_UPLOAD_MB", "520"))
+    max_mb = int(os.environ.get("AUDIT_MAX_UPLOAD_MB", "520"))
     app.config["MAX_CONTENT_LENGTH"] = max_mb * 1024 * 1024
     db.init_app(app)
 
@@ -72,8 +72,8 @@ def create_app(database_uri=None, instance_path=None):
 
     @app.route("/")
     def home():
-        """SpacePilot 디자인이 메인 화면. 예전 서버 렌더링 화면은 /venues 아래에 남겨 둔다."""
-        return redirect(url_for("static", filename="spacepilot/index.html"))
+        """어딧 디자인이 메인 화면. 예전 서버 렌더링 화면은 /venues 아래에 남겨 둔다."""
+        return redirect(url_for("static", filename="audit/index.html"))
 
     # 시연 모드가 슬롯에 넣는 예시 배치안. 파일 이름을 그대로 받지 않고 정해 둔 것만 내준다.
     demo_layouts = {"video-a": "mall_video_store.design.json", "video-b": "mall_video_store_B.design.json"}
@@ -282,8 +282,8 @@ def create_app(database_uri=None, instance_path=None):
                 payload["mesh_method"] = scan.mesh_method
         return jsonify(payload)
 
-    # ── SpacePilot 디자인용 JSON API ─────────────────────────────────────
-    # 디자인(static/spacepilot)은 A/B 두 슬롯의 배치안을 편집한다. 슬롯마다
+    # ── 어딧 디자인용 JSON API ─────────────────────────────────────
+    # 디자인(static/audit)은 A/B 두 슬롯의 배치안을 편집한다. 슬롯마다
     # 가장 최근 Layout 한 행을 "현재 배치안"으로 쓰고, 편집할 때마다 같은 행을
     # 갱신한다(version 증가). 시뮬레이션·스캔은 기존 백엔드 로직을 그대로 쓴다.
 
@@ -428,7 +428,7 @@ def create_app(database_uri=None, instance_path=None):
             for s in scans
         ]})
 
-    # ── 동선 스캔: 매장 영상 → 사람 추적·동선 (SpacePilot "동선 스캔" 탭) ──────
+    # ── 동선 스캔: 매장 영상 → 사람 추적·동선 (어딧 "동선 스캔" 탭) ──────
     def _track_payload(t):
         files = {}
         out = os.path.join(track_out_dir, str(t.id))
@@ -676,7 +676,7 @@ def _execute_scan(app_obj, scan_id, scan_video_dir):
             db.session.commit()
 
 
-TRACK_SLOTS = threading.BoundedSemaphore(int(os.environ.get("RODO_TRACK_CONCURRENCY", "1")))
+TRACK_SLOTS = threading.BoundedSemaphore(int(os.environ.get("AUDIT_TRACK_CONCURRENCY", "1")))
 
 
 def _execute_track(app_obj, track_id, video_dir, out_root):
@@ -714,8 +714,8 @@ def _execute_track(app_obj, track_id, video_dir, out_root):
         db.session.commit()
 
 
-# RODO_DATA_DIR: 배포 때 DB(SQLite)·올린 영상·추적 결과를 둘 영구 디스크. 없으면 ./instance
-app = create_app(instance_path=os.environ.get("RODO_DATA_DIR") or None)
+# AUDIT_DATA_DIR: 배포 때 DB(SQLite)·올린 영상·추적 결과를 둘 영구 디스크. 없으면 ./instance
+app = create_app(instance_path=os.environ.get("AUDIT_DATA_DIR") or None)
 
 if __name__ == "__main__":
     # 로컬 개발용 진입점. 배포는 gunicorn(Procfile)이 app:app을 직접 들고 간다 —

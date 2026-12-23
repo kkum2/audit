@@ -12,7 +12,7 @@ const VISITORS = 600;
 const SAMPLE = { A: { key: "video-a", prefix: "A안 · 영상 매장" }, B: { key: "video-b", prefix: "B안 · 영상 분석 반영" } };
 
 // 인식률은 테스트 영상 두 장면(3초·7초)을 손으로 센 값 (시연 대본 문서 '지금 인식률').
-// 기본 모델 YOLOv8n은 약 35%, RODO_YOLO_MODEL로 YOLOv8m을 쓰면 약 43%였다 (분석은 약 6.7배 느려진다).
+// 기본 모델 YOLOv8n은 약 35%, AUDIT_YOLO_MODEL로 YOLOv8m을 쓰면 약 43%였다 (분석은 약 6.7배 느려진다).
 const RECOG = { small: "약 35%", large: "약 43%", precision: "약 90%", smallSec: 58, largeSec: 386 };
 
 const STEPS = [

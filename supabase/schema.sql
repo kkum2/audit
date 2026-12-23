@@ -1,4 +1,4 @@
--- SpacePilot 성수 방문 기록 (Supabase SQL Editor에 그대로 붙여 넣어 실행)
+-- 어딧 성수 방문 기록 (Supabase SQL Editor에 그대로 붙여 넣어 실행)
 -- 브라우저(anon 키)는 기록을 "넣기"만 할 수 있고, 읽기는 운영자(대시보드·service 키)만 한다.
 create table if not exists public.events (
   id bigint generated always as identity primary key,

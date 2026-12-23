@@ -1,8 +1,8 @@
-# 공개 배포용 묶음: static/spacepilot을 복사하면서 개발용 파일·안 쓰는 미디어를 빼고, 큰 사진·영상을 줄인다
+# 공개 배포용 묶음: static/audit을 복사하면서 개발용 파일·안 쓰는 미디어를 빼고, 큰 사진·영상을 줄인다
 import shutil, os, sys
 from pathlib import Path
 from PIL import Image
-SRC = Path('/Users/test/rodo-merged/static/spacepilot')
+SRC = Path(__file__).resolve().parent.parent / 'static' / 'audit'
 D = Path(sys.argv[1]); ENC = Path(sys.argv[2])
 keepv = D / '.vercel'  # Vercel 프로젝트 연결 정보는 다시 만들어도 남긴다
 saved = {f.name: f.read_bytes() for f in keepv.glob('*')} if keepv.exists() else {}

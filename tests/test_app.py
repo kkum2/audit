@@ -46,10 +46,10 @@ def test_index_loads(client):
     assert resp.status_code == 200
 
 
-def test_root_redirects_to_spacepilot_design(client):
+def test_root_redirects_to_audit_design(client):
     resp = client.get("/")
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/static/spacepilot/index.html")
+    assert resp.headers["Location"].endswith("/static/audit/index.html")
 
 
 def test_upload_missing_fields_shows_error(client):

@@ -1,4 +1,4 @@
-# 로도 (SpacePilot) — 행사 부스 배치 혼잡 사전 시뮬레이션
+# 어딧 (AUDIT) — 행사 부스 배치 혼잡 사전 시뮬레이션
 
 행사장 배치도를 올리면 가상 방문객이 공간을 돌아다니며 혼잡 구간과 체류시간을
 계산하고, 배치안 두 개를 오픈 전에 나란히 비교해주는 서비스의 PoC 버전입니다.
@@ -9,8 +9,8 @@
 ## 시작하기
 
 ```bash
-git clone https://github.com/kkum2/rodo.git
-cd rodo
+git clone https://github.com/kkum2/audit.git
+cd audit
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

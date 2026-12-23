@@ -15,17 +15,17 @@
 
 | 이름 | 기본값 | 설명 |
 |---|---|---|
-| `RODO_DATA_DIR` | `/data` (Docker) / `./instance` (로컬) | 데이터 폴더 |
+| `AUDIT_DATA_DIR` | `/data` (Docker) / `./instance` (로컬) | 데이터 폴더 |
 | `DATABASE_URL` | 데이터 폴더의 SQLite | Postgres를 붙이면 그쪽을 쓴다 |
-| `RODO_MAX_UPLOAD_MB` | 520 | 요청 하나의 최대 크기. 화면은 영상 500MB까지 받는다 |
-| `RODO_TRACK_CONCURRENCY` | 1 | 동시에 돌리는 추적 수. 나머지는 차례를 기다린다(화면에 "다른 영상을 분석하고 있어요") |
+| `AUDIT_MAX_UPLOAD_MB` | 520 | 요청 하나의 최대 크기. 화면은 영상 500MB까지 받는다 |
+| `AUDIT_TRACK_CONCURRENCY` | 1 | 동시에 돌리는 추적 수. 나머지는 차례를 기다린다(화면에 "다른 영상을 분석하고 있어요") |
 | `FLASK_DEBUG` | 0 | 배포에서 절대 1로 두지 않는다 (디버거 = 원격 코드 실행) |
 
 ## 로컬에서 이미지 확인
 
 ```bash
-docker build -t spacepilot .
-docker run --rm -p 5050:5050 -v spacepilot-data:/data spacepilot
+docker build -t audit .
+docker run --rm -p 5050:5050 -v audit-data:/data audit
 ```
 
 `http://localhost:5050` → 동선 스캔에서 짧은 영상을 올려 추적까지 끝나는지 본다.

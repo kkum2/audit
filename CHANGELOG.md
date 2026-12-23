@@ -4,7 +4,7 @@
 
 ## 2026-10-26
 
-- **데이터 안전 버그 수정**: pytest 테스트가 실제 로컬 DB(`instance/rodo.db`)의
+- **데이터 안전 버그 수정**: pytest 테스트가 실제 로컬 DB(`instance/audit.db`)의
   테이블을 지워버리는 사고가 있었음 (Flask-SQLAlchemy 엔진 캐싱 때문에 테스트가
   `:memory:` DB로 격리된 줄 알았는데 실제로는 진짜 DB에 붙어서 `drop_all()`을
   실행함). `app.py`를 app factory 패턴(`create_app()`)으로 리팩터해서 완전히

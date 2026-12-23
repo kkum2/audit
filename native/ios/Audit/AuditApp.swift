@@ -1,9 +1,9 @@
 import SwiftUI
 
-// SpacePilot iOS 앱. 화면은 서버에 올린 웹 앱을 그대로 쓰고,
+// 어딧 iOS 앱. 화면은 서버에 올린 웹 앱을 그대로 쓰고,
 // 앱은 그 위에 시작 화면·연결 실패 화면·바깥 링크 처리 같은 기기 쪽 일을 맡는다.
 @main
-struct SpacePilotApp: App {
+struct AuditApp: App {
     var body: some Scene {
         WindowGroup { RootView() }
     }

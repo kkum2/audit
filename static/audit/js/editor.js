@@ -300,7 +300,7 @@ export function mount(root, params = {}) {
 
   function exportJson() {
     const blob = new Blob([JSON.stringify(toBackendLayout(L), null, 2)], { type: "application/json" });
-    const a = h("a", { href: URL.createObjectURL(blob), download: `spacepilot-layout-${id}.json` });
+    const a = h("a", { href: URL.createObjectURL(blob), download: `audit-layout-${id}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast("기존 /layouts/upload 형식으로 내보냈어요. 회전은 외접 사각형으로 근사돼요.");

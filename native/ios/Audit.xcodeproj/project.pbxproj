@@ -7,26 +7,26 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		5A0000000000000000000001 /* SpacePilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpacePilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000001 /* Audit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Audit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5A0000000000000000000009 /* Exceptions for "SpacePilot" folder in "SpacePilot" target */ = {
+		5A0000000000000000000009 /* Exceptions for "Audit" folder in "Audit" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 5A0000000000000000000006 /* SpacePilot */;
+			target = 5A0000000000000000000006 /* Audit */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5A0000000000000000000002 /* SpacePilot */ = {
+		5A0000000000000000000002 /* Audit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				5A0000000000000000000009 /* Exceptions for "SpacePilot" folder in "SpacePilot" target */,
+				5A0000000000000000000009 /* Exceptions for "Audit" folder in "Audit" target */,
 			);
-			path = SpacePilot;
+			path = Audit;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,7 +45,7 @@
 		5A0000000000000000000004 = {
 			isa = PBXGroup;
 			children = (
-				5A0000000000000000000002 /* SpacePilot */,
+				5A0000000000000000000002 /* Audit */,
 				5A0000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,7 +53,7 @@
 		5A0000000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5A0000000000000000000001 /* SpacePilot.app */,
+				5A0000000000000000000001 /* Audit.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,9 +61,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5A0000000000000000000006 /* SpacePilot */ = {
+		5A0000000000000000000006 /* Audit */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5A000000000000000000000C /* Build configuration list for PBXNativeTarget "SpacePilot" */;
+			buildConfigurationList = 5A000000000000000000000C /* Build configuration list for PBXNativeTarget "Audit" */;
 			buildPhases = (
 				5A0000000000000000000007 /* Sources */,
 				5A0000000000000000000003 /* Frameworks */,
@@ -74,11 +74,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5A0000000000000000000002 /* SpacePilot */,
+				5A0000000000000000000002 /* Audit */,
 			);
-			name = SpacePilot;
-			productName = SpacePilot;
-			productReference = 5A0000000000000000000001 /* SpacePilot.app */;
+			name = Audit;
+			productName = Audit;
+			productReference = 5A0000000000000000000001 /* Audit.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -96,7 +96,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5A000000000000000000000B /* Build configuration list for PBXProject "SpacePilot" */;
+			buildConfigurationList = 5A000000000000000000000B /* Build configuration list for PBXProject "Audit" */;
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -111,7 +111,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5A0000000000000000000006 /* SpacePilot */,
+				5A0000000000000000000006 /* Audit */,
 			);
 		};
 /* End PBXProject section */
@@ -180,7 +180,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SpacePilot/Info.plist;
+				INFOPLIST_FILE = Audit/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "어딧";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -208,7 +208,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SpacePilot/Info.plist;
+				INFOPLIST_FILE = Audit/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "어딧";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -231,7 +231,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5A000000000000000000000B /* Build configuration list for PBXProject "SpacePilot" */ = {
+		5A000000000000000000000B /* Build configuration list for PBXProject "Audit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A000000000000000000000D /* Debug */,
@@ -240,7 +240,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5A000000000000000000000C /* Build configuration list for PBXNativeTarget "SpacePilot" */ = {
+		5A000000000000000000000C /* Build configuration list for PBXNativeTarget "Audit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A000000000000000000000F /* Debug */,

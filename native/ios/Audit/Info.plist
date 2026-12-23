@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>SPServerURL</key>
-	<string>http://localhost:5080/static/spacepilot/index.html?app=1#/buyer</string>
+	<string>http://localhost:5080/static/audit/index.html?app=1#/buyer</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

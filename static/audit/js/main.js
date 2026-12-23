@@ -101,8 +101,8 @@ hydrate().catch((e) => console.error(e)).finally(() => { route(); initTour($("#t
 
 // ── 앱(설치형) ──
 // 홈 화면에 설치하면 주소창 없이 앱처럼 열린다. 설치할 수 있는 브라우저에서만 버튼을 보인다.
-// 홈 화면에 설치해 열었거나, 네이티브 앱(SpacePilotApp)의 웹 화면 안에서 열렸을 때
-const standalone = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true || /SpacePilotApp\//.test(navigator.userAgent);
+// 홈 화면에 설치해 열었거나, 네이티브 앱(AuditApp)의 웹 화면 안에서 열렸을 때
+const standalone = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true || /AuditApp\//.test(navigator.userAgent);
 document.documentElement.dataset.app = standalone ? "installed" : "web";
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !new URLSearchParams(location.search).has("nosw")) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch((err) => console.warn("앱 설치 준비에 실패했어요", err)); });

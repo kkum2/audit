@@ -16,7 +16,7 @@ def test_failure_message_hides_server_paths(tmp_path, monkeypatch):
         raise SystemExit(f"영상을 열 수 없습니다: {sys.argv[1]}")
     """))
     monkeypatch.setattr(track_runner, "SCRIPT", script)
-    monkeypatch.setenv("RODO_TRACK_PYTHON", sys.executable)
+    monkeypatch.setenv("AUDIT_TRACK_PYTHON", sys.executable)
     video = tmp_path / "secret" / "instance" / "scan_videos" / "abc123.mp4"
 
     with pytest.raises(RuntimeError) as err:

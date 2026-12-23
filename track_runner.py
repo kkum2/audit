@@ -27,8 +27,8 @@ MAX_SECONDS = 120    # CPU로 돌리므로 앞 2분만 본다 (2분에 몇 분�
 
 
 def python_path():
-    """추적용 파이썬. 다른 곳에 만든 venv를 쓰려면 RODO_TRACK_PYTHON으로 지정한다."""
-    return Path(os.environ.get("RODO_TRACK_PYTHON") or HERE / "prototypes" / ".venv312" / "bin" / "python3")
+    """추적용 파이썬. 다른 곳에 만든 venv를 쓰려면 AUDIT_TRACK_PYTHON으로 지정한다."""
+    return Path(os.environ.get("AUDIT_TRACK_PYTHON") or HERE / "prototypes" / ".venv312" / "bin" / "python3")
 
 
 def available():
@@ -52,13 +52,13 @@ def run_tracking(video_path, out_dir, staff_color=None, on_progress=None):
     on_progress(stage, fraction)는 스크립트가 "##progress" 줄을 찍을 때마다 불린다."""
     if not available():
         raise RuntimeError("추적 환경이 설치되어 있지 않습니다. prototypes/README.md의 실행 방법대로 "
-                           "prototypes/.venv312를 만들거나 RODO_TRACK_PYTHON을 지정해 주세요.")
+                           "prototypes/.venv312를 만들거나 AUDIT_TRACK_PYTHON을 지정해 주세요.")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cmd = [str(python_path()), str(SCRIPT), str(video_path), "--out", str(out_dir),
            "--fps", str(TARGET_FPS), "--max-seconds", str(MAX_SECONDS), "--progress"]
-    if os.environ.get("RODO_YOLO_MODEL"):
-        cmd += ["--model", os.environ["RODO_YOLO_MODEL"]]
+    if os.environ.get("AUDIT_YOLO_MODEL"):
+        cmd += ["--model", os.environ["AUDIT_YOLO_MODEL"]]
     if staff_color in STAFF_COLORS:
         cmd += ["--staff-color", staff_color]
 
